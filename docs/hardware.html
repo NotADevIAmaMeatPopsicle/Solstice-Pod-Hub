@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hardware Inside SP8096 (Inforce MER-6641) · Solstice Pod Hub</title>
+  <meta name="description" content="PCB layout, interfaces, P9 UART, SW1 header continuity measurements, eMMC partitions, and storage guidance for the Mersive Solstice Pod Gen3 (SP8096 / Inforce MER-6641).">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html">Solstice Pod <span>Hub</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Start Here</a>
+        <a href="hardware.html" class="active">Hardware</a>
+        <a href="android.html">Android 15 TV</a>
+        <a href="linux.html">Linux 6.12</a>
+        <a href="tools.html">Tools &amp; OpenPod</a>
+        <a href="safety.html">Safety &amp; FAQ</a>
+        <a href="https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Hub">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero compact">
+      <div>
+        <h1>Hardware Inside the SP8096</h1>
+        <p class="subtitle">Mersive Solstice Pod Gen3 (<code>ASSY_003304_REVP2</code>): an Inforce <code>MER-6641</code> single-board system built around Qualcomm <code>APQ8096</code>.</p>
+        <div class="pills">
+          <span class="pill">Inforce MER-6641</span>
+          <span class="pill green">4 GB LPDDR4 · 16 GB eMMC</span>
+          <span class="pill">TC358840 HDMI-IN</span>
+          <span class="pill">PoE+ (802.3at) + 12 V</span>
+        </div>
+      </div>
+    </div>
+
+    <section id="board">
+      <h2>Board layout and silicon</h2>
+      <p>The SP8096 sits inside a matte-black plastic housing with an internal cast metal heatsink coupled via a thermal pad to the <code>APQ8096</code> SoC and PMIC. Earlier Solstice Pods based on the Razer Forge TV (<code>RZ16-0128</code>) use a Snapdragon 805 (<code>APQ8084</code>) with 2 GB RAM; firmware, device trees, and pad assumptions never transfer between them.</p>
+      <p>The main PCB also shares its Qualcomm <code>APQ8096</code> lineage with the Inforce <code>IFC6640</code> and Qualcomm <code>DragonBoard 820c</code>, which are helpful software references even though PCB layout and test points differ on the <code>MER-6641</code>.</p>
+
+      <div class="grid-2">
+        <figure class="photo">
+          <img src="images/pcb-top-full.jpg" alt="Full top side of the SP8096 PCB next to its internal metal heatsink">
+          <figcaption><strong>Full board (<code>ASSY_003304_REVP2</code>)</strong>Top side of the PCB beside its internal metal heatsink block.</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="images/pcb-soc-wifi-hdmi.jpg" alt="Closeup of APQ8096 SoC, QCNFA324 Wi-Fi/BT, TC358840, and internal buttons">
+          <figcaption><strong>SoC, QCA6174A &amp; internal buttons</strong>APQ8096, QCA6174A Wi-Fi/BT with coax antennas, <code>TC358840</code> HDMI-IN bridge, and <code>VOL+</code>/<code>VOL-</code>/<code>PWR</code>.</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="images/pcb-io-uart-eth.jpg" alt="Rear I/O, Gigabit Ethernet, PoE, 3.5 mm audio, USB 3.0, and P9 UART">
+          <figcaption><strong>Rear I/O &amp; <code>P9</code> UART</strong>Atheros <code>AR8151-B</code> Gigabit Ethernet + PoE MagJack, 3.5 mm jack, dual USB 3.0, and <code>P9</code> UART header.</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="images/uart-bench-rig.jpg" alt="FT232H breakout wired to SP8096 P9 UART header">
+          <figcaption><strong>Serial bench rig</strong>USB-to-UART breakout clipped to <code>P9</code> (<code>TX</code> / <code>GND</code>) for kernel earlycon and boot traces.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="io">
+      <h2>Subsystems &amp; I/O inventory</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Bus / Hardware ID</th>
+              <th>Verified Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>SoC &amp; Memory</strong></td>
+              <td>Qualcomm <code>APQ8096</code> (<code>soc_id 291</code>), 4 GB RAM</td>
+              <td>Quad-core Kryo (2x Silver + 2x Gold), Adreno 530 GPU, Venus 4K VPU</td>
+            </tr>
+            <tr>
+              <td><strong>Flash Storage</strong></td>
+              <td><code>7464900.mmc</code> (16 GB / <code>14.7 GiB</code> HS200)</td>
+              <td><code>system</code> (3072 MiB), <code>userdata</code> (7 GiB), <code>sti</code> (4 GiB), plus factory calibration partitions</td>
+            </tr>
+            <tr>
+              <td><strong>Primary HDMI 1</strong></td>
+              <td><code>9a0000.hdmi-tx</code> + TLMM <code>GPIO 127</code></td>
+              <td>Rear edge HDMI port supporting up to 4K@60 Hz on Android 15 and 1080p60/4K + CEC on Linux 6.12</td>
+            </tr>
+            <tr>
+              <td><strong>Secondary HDMI 2</strong></td>
+              <td><code>994000.dsi</code> -&gt; <code>ADV7533</code> (I2C <code>0x39/0x3c</code>, <code>GPIO 95</code> IRQ)</td>
+              <td>Middle HDMI port supporting 1080p60 + stereo audio over <code>SECONDARY_MI2S_RX</code> (<code>gpio80/81/82</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>Front HDMI-IN</strong></td>
+              <td>Toshiba <code>TC358840XBG</code> (<code>U3</code>, CCI0 <code>0x0f</code>, <code>GPIO 30</code> reset)</td>
+              <td>1080p60 UYVY video over CSI0 (<code>360 MHz</code> DDR) + 48 kHz I2S audio via <code>QUATERNARY_MI2S_TX</code> (<code>gpio57-60</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>USB 3.0 Host</strong></td>
+              <td><code>6a00000.usb</code> -&gt; Microchip <code>USB5742</code> / <code>USB2742</code></td>
+              <td>Dual rear USB 3.0 Type-A host ports (5 Gbps SuperSpeed + 480 Mbps HS companion hub)</td>
+            </tr>
+            <tr>
+              <td><strong>Front USB-C</strong></td>
+              <td><code>7600000.usb</code> (OTG)</td>
+              <td>Fastboot flashing, ADB debugging, and Linux <code>g_serial</code> USB-C console (<code>/dev/ttyGS0</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>Ethernet + PoE+</strong></td>
+              <td><code>PCIe2</code> -&gt; Atheros <code>AR8151-B</code> (<code>atl1c</code>)</td>
+              <td>Gigabit Ethernet + 802.3at PoE+ supply (Note: blank <code>AR8151</code> EEPROMs share a fallback MAC under mainline Linux unless assigned per unit)</td>
+            </tr>
+            <tr>
+              <td><strong>Wi-Fi &amp; Bluetooth</strong></td>
+              <td><code>PCIe0</code> -&gt; Qualcomm <code>QCA6174A</code> hw3.2 (<code>ath10k_pci</code>)</td>
+              <td>802.11ac 2x2 MIMO 5 GHz Wi-Fi (<code>866 Mbps</code>) + Bluetooth 4.2 (<code>hci_uart</code> QCA ROME)</td>
+            </tr>
+            <tr>
+              <td><strong>3.5 mm Audio Out</strong></td>
+              <td><code>WCD9335</code> codec (<code>SLIMBUS_6_RX</code>)</td>
+              <td>Analog stereo line/headphone output on rear panel</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="headers">
+      <h2>Headers, test points &amp; continuity measurements</h2>
+      <p>Observed silkscreen markings and unpowered measurements recorded on a disconnected board are separated below from unverified footprints:</p>
+      <ul>
+        <li><strong><code>P9</code> UART (3-hole header: <code>RX</code>, <code>TX</code>, <code>GND</code>):</strong> Console TX output capture is verified on <code>P9</code>. The <code>RX</code> pin logic level has not yet been measured with a DMM; measure before driving <code>RX</code> from a host UART adapter.</li>
+        <li><strong><code>P11-P16</code> (silkscreened <code>WD, WD, FUB, FUB, MUX, MUX</code>) to rear unpopulated <code>SW1</code> (<code>MUX, FUB, BC3, BC1</code>):</strong> Unpowered low-ohm continuity measurements (<code>200 Ω</code> range, probe-lead baseline <code>0.6-0.7 Ω</code>, temporary orientation labels <code>L1-L4</code> / <code>R1-R4</code>) measured <code>P13 -&gt; SW1 L2</code> at <code>1.1 Ω</code>, <code>P14 -&gt; SW1 R2</code> at <code>1.1 Ω</code>, <code>P15 -&gt; SW1 L1</code> at <code>1.2 Ω</code>, and <code>P16 -&gt; SW1 R1</code> at <code>1.1 Ω</code>.</li>
+        <li><strong>Unverified footprints:</strong> <code>P10</code> (<code>2x5</code> header), <code>P2-P6</code> (5-hole row), unpopulated rear BGA <code>U44</code>, 8-lead <code>U45</code>, <code>S7</code>, <code>J13</code>, and rear test points (<code>TP18-TP93</code>) are visual observations only. Never bridge or apply voltage to unverified pads or <code>J13</code>.</li>
+      </ul>
+      <div class="callout warn">
+        <strong>Storage &amp; expansion note:</strong> While the factory DT contains reference entries for <code>sdhci@74a4900</code> (<code>SDC2</code>) and <code>pcie@00608000</code> (<code>PCIe1</code>), no physical microSD socket or PCIe SSD lane routing is proven on <code>MER-6641</code>. For extra Linux storage, use internal <code>userdata</code>/<code>sti</code> eMMC partitions or a verified <strong>SuperSpeed USB 3.0 SSD</strong> on the rear Type-A ports (legacy USB 2.0 flash drives top out around <code>~24 MB/s</code> sequential read vs. <code>~136 MB/s</code> on internal eMMC).
+      </div>
+      <p>Full hardware notes live in <a href="https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Linux/blob/main/docs/HARDWARE.md">Solstice-Pod-Linux <code>docs/HARDWARE.md</code></a>.</p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span><a href="index.html">&larr; Start Here</a></span>
+    <span><a href="android.html">Next: Android 15 TV &rarr;</a></span>
+  </footer>
+
+  <div class="lightbox" id="lightbox"><img id="lightbox-img" src="" alt=""></div>
+  <script src="lightbox.js"></script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Android 15 TV (Solstice-Pod-Android v0.2.0) · Solstice Pod Hub</title>
+  <meta name="description" content="Android 15 (LineageOS 22.2) TV port for Mersive Solstice Pod Gen3 (SP8096): 4K@60 HDMI, HDMI-CEC remote, unlocked thermal/power clocks, and reproducible build instructions.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html">Solstice Pod <span>Hub</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Start Here</a>
+        <a href="hardware.html">Hardware</a>
+        <a href="android.html" class="active">Android 15 TV</a>
+        <a href="linux.html">Linux 6.12</a>
+        <a href="tools.html">Tools &amp; OpenPod</a>
+        <a href="safety.html">Safety &amp; FAQ</a>
+        <a href="https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Hub">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero compact">
+      <div>
+        <h1>Android 15 TV (<code>Solstice-Pod-Android v0.2.0</code>)</h1>
+        <p class="subtitle">LineageOS 22.2 paired with a clean 28-patch Linux <code>4.4.302-podmin+</code> kernel, native HDMI-CEC, and unlocked TV thermal/clock profiles.</p>
+        <div class="pills">
+          <span class="pill green">4K@60 Hz HDMI 1</span>
+          <span class="pill green">HDMI-CEC TV Remote</span>
+          <span class="pill">5 GHz ath10k_pci Wi-Fi + BT A2DP</span>
+          <span class="pill green">v0.2.0 Source Release</span>
+        </div>
+      </div>
+    </div>
+
+    <section id="highlights">
+      <h2>What works on physical hardware</h2>
+      <div class="grid-2">
+        <figure class="photo">
+          <img src="images/ui-home-apps.jpg" alt="Projectivy Launcher running on SP8096 Android 15 TV">
+          <figcaption><strong>Projectivy Launcher at 4K@60 Hz</strong>Landscape TV interface with phone apps and status chrome hidden.</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="images/ui-android15-version.png" alt="Android 15 Settings screen on SP8096">
+          <figcaption><strong>LineageOS 22.2 (Android 15)</strong>Built from LG G5 (<code>h850</code>) system + Xiaomi Mi 5 (<code>gemini</code>) Wi-Fi/BT HALs.</figcaption>
+        </figure>
+      </div>
+
+      <div class="metrics" style="margin-top: 20px;">
+        <div class="metric">
+          <span class="val">98.01 s</span>
+          <span class="lbl">Clean cold boot in <code>v0.2.0</code> (down from <code>131.09 s</code>)</span>
+        </div>
+        <div class="metric">
+          <span class="val">5.06%</span>
+          <span class="lbl">Projectivy UI jank (down from <code>42.99%</code>; p90 <code>113 -&gt; 30 ms</code>)</span>
+        </div>
+        <div class="metric">
+          <span class="val">1.59 / 2.15 GHz</span>
+          <span class="lbl">Full Kryo LITTLE/BIG clocks + <code>624 MHz</code> Adreno 530</span>
+        </div>
+        <div class="metric">
+          <span class="val">0 crashes</span>
+          <span class="lbl">60 s 4-core CPU SHA-256 &amp; 30 s UI stress verified</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="tuning">
+      <h2><code>v0.2.0</code> performance &amp; thermal fix</h2>
+      <p>Stock <code>msm8996</code> thermal configs were written for thin smartphones: <code>SKIN_MSM_THERM</code> and <code>EMMC_THERM</code> throttled LITTLE CPUs to <code>1190.4 MHz</code>, BIG CPUs to <code>1478.4 MHz</code>, and pinned the Adreno 530 GPU down at <code>133 MHz</code>. In <code>v0.2.0</code>, replacing those rules with SP8096 <code>quiet_therm</code> board guards and <code>250 ms</code> SoC thermal loops (`thermal-engine-8996.conf` + `init.power.sh`) unlocked full clocks cleanly:</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Benchmark / Subsystem</th>
+              <th>Before Tuning</th>
+              <th>After <code>v0.2.0</code> Tuning</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Clean cold reboot</strong></td>
+              <td><code>131.09 s</code></td>
+              <td><code>98.01 s</code> (<code>-33.08 s</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>Kryo CPU &amp; Adreno GPU clocks</strong></td>
+              <td>Capped <code>1190 / 1478 MHz</code>, GPU stuck <code>133 MHz</code></td>
+              <td><code>307-1593.6 MHz</code> LITTLE, <code>307-2150.4 MHz</code> BIG, <code>214-624 MHz</code> GPU</td>
+            </tr>
+            <tr>
+              <td><strong>eMMC 64 MiB throughput</strong></td>
+              <td><code>33 MB/s</code> write, <code>201 MB/s</code> uncached read, <code>587 MB/s</code> cached</td>
+              <td><code>40 MB/s</code> write (+21%), <code>241 MB/s</code> uncached (+20%), <code>744 MB/s</code> cached (+27%)</td>
+            </tr>
+            <tr>
+              <td><strong>App cold starts (ART tuned)</strong></td>
+              <td>Settings <code>1090 ms</code>, SmartTube <code>1293 ms</code>, Plex <code>1926 ms</code></td>
+              <td>Settings <code>955 ms</code>, SmartTube <code>1048 ms</code>, Plex <code>1477 ms</code>, Projectivy <code>1094 ms</code></td>
+            </tr>
+            <tr>
+              <td><strong>Idle &amp; UI overhead</strong></td>
+              <td><code>qcrild</code>/<code>vendor.sensor-sh</code>/<code>loc_launcher</code> background noise, <code>1.0x</code> animations</td>
+              <td>Unused cellular daemons stopped, <code>fb1</code> HDMI hotplug gated, <code>0.5x</code> animations + click sounds off</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top: 14px;">Stress-test peak temperatures with the stock internal heatsink installed stayed within thermal limits: <code>77.1 °C</code> (<code>170.8 °F</code>) SoC across 60 s 4-core CPU SHA-256 (<code>0</code> aborts) and <code>83.9 °C</code> (<code>183.0 °F</code>) peak SoC across 30 s sustained UI composition (<code>0</code> crashes).</p>
+    </section>
+
+    <section id="notes">
+      <h2>Practical notes &amp; known boundaries</h2>
+      <ul>
+        <li><strong>Source-only distribution:</strong> Because donor vendor files from LG (<code>h850</code>) and Xiaomi (<code>gemini</code>) cannot be redistributed, the repo provides clean <code>0001-0028</code> kernel patches, packing scripts (`pack-pod-boot.py`, `pack-los22-recovery.sh`), HAL patcher (`patch-los22-pod-hals.sh`), and <a href="https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Android/blob/main/docs/BUILD.md">step-by-step build instructions</a>.</li>
+        <li><strong>H.264 / HEVC vs. AV1 playback:</strong> Snapdragon 820 (<code>APQ8096</code>) has Venus hardware video decode for <strong>H.264</strong> and <strong>HEVC (H.265)</strong> up to 4K@60 Hz. It has no hardware AV1 decoder; in apps like SmartTube or Jellyfin, forcing H.264/HEVC keeps 4K playback smooth instead of hitting software AV1 decode.</li>
+        <li><strong>Wi-Fi Tx rate display:</strong> On Linux 4.4 <code>ath10k</code>, idle <code>cmd wifi status</code> often reports <code>Tx: 1 Mbps</code> because <code>mac80211</code> falls back to a legacy beacon/rate entry when no active data TX sample has updated <code>last_rate</code>. Rx negotiates normally up to <code>866 Mbps</code> on 5 GHz 80 MHz channels.</li>
+        <li><strong>Front HDMI-IN status:</strong> <code>TC358840</code> 1080p60 video + stereo audio capture works at the kernel/CLI level (<code>tools/hdmi-in/</code>); full Android 15 TV app UI integration is still in progress (use <strong>Linux 6.12 + OpenPod</strong> for turnkey live HDMI-IN streaming today).</li>
+      </ul>
+      <div class="callout">
+        <strong>Ready to build and flash?</strong> Start with <a href="https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Android/blob/main/docs/BUILD.md"><code>docs/BUILD.md</code></a> to generate your three signed images, then flash and provision them with <a href="tools.html#patcher">Pod Patcher v0.2.2</a>.
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span><a href="hardware.html">&larr; Hardware</a></span>
+    <span><a href="linux.html">Next: Linux 6.12 &amp; Cluster &rarr;</a></span>
+  </footer>
+
+  <div class="lightbox" id="lightbox"><img id="lightbox-img" src="" alt=""></div>
+  <script src="lightbox.js"></script>
+</body>
+</html>

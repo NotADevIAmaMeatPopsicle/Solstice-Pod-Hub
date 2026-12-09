@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Safety, Recovery &amp; FAQ · Solstice Pod Hub</title>
+  <meta name="description" content="SP8096 teardown steps, internal VOL- (S3) fastboot entry, partition safety rules, and frequently asked technical questions.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html">Solstice Pod <span>Hub</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Start Here</a>
+        <a href="hardware.html">Hardware</a>
+        <a href="android.html">Android 15 TV</a>
+        <a href="linux.html">Linux 6.12</a>
+        <a href="tools.html">Tools &amp; OpenPod</a>
+        <a href="safety.html" class="active">Safety &amp; FAQ</a>
+        <a href="https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Hub">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero compact">
+      <div>
+        <h1>Teardown, Recovery &amp; FAQ</h1>
+        <p class="subtitle">How to open an SP8096 cleanly, hit Fastboot every time, protect factory calibration partitions, and troubleshoot common bench questions.</p>
+      </div>
+    </div>
+
+    <section id="teardown">
+      <h2>Teardown &amp; Fastboot entry (internal <code>VOL-</code> / <code>S3</code>)</h2>
+      <p>Because Mersive omitted external buttons on the Gen3 enclosure, entering Fastboot on a fresh Pod starts by opening the bottom cover:</p>
+      <div class="grid-2">
+        <figure class="photo">
+          <img src="images/teardown-bottom-4-feet.jpg" alt="Underside of SP8096 showing 4 rubber feet screw locations">
+          <figcaption><strong>Step 1: Peel the 4 rubber feet</strong>Remove the 4 machine screws underneath to lift off the bottom cover cleanly.</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="images/teardown-vol-down-button.jpg" alt="Internal VOL- (S3) button next to front USB-C port">
+          <figcaption><strong>Step 2: Locate internal <code>S3</code> (<code>VOL-</code>)</strong>Inside the front edge next to the USB-C port: hold 3 to 5 s while plugging in power for Fastboot.</figcaption>
+        </figure>
+      </div>
+
+      <ol style="margin-top: 18px;">
+        <li>With power unplugged, peel back the 4 rubber feet on the bottom cover and remove the 4 screws.</li>
+        <li>Plug a USB-C data cable from the Pod's front USB-C port to your host computer (keep the laptop-side connection ready).</li>
+        <li>Hold the internal <code>S3</code> (<code>VOL-</code>) tactile switch right next to the front USB-C connector, plug in 12 V barrel power or PoE+, keep holding for 3 to 5 seconds, then release.</li>
+        <li>Verify <code>fastboot devices</code> (or Pod Patcher's <strong>Connected Pods</strong> bar) shows your Pod in <code>FASTBOOT</code> mode. On Windows, if Device Manager shows a yellow triangle (`VID_18D1&amp;PID_D00D`), select <strong>Android Bootloader Interface</strong> from the Google USB Driver.</li>
+      </ol>
+    </section>
+
+    <section id="recovery">
+      <h2>Critical safety rules</h2>
+      <div class="callout warn">
+        <strong>Never overwrite factory partitions:</strong> Leave <code>persist</code>, <code>modem</code>, <code>bt_firmware</code>, <code>modemst1</code>, <code>modemst2</code>, and <code>aboot</code> untouched during OS installs or upgrades. Back them up once to safe storage with SHA-256 checksums before making changes.
+      </div>
+      <ul>
+        <li><strong>Stay under the <code>32 MB</code> (<code>0x2000000</code>) bootloader wall:</strong> Qualcomm <code>aboot</code> (Little Kernel) refuses to boot any <code>boot.img</code> whose uncompressed kernel + appended DTB exceeds <code>0x2000000</code>. Both repos include layout checkers (`check-image-layout.py` on Android, size headroom checks on Linux).</li>
+        <li><strong>Test custom images in RAM first:</strong> Run <code>fastboot boot &lt;test.img&gt;</code> on a single heatsink-equipped Pod before flashing to eMMC <code>boot</code>. If a test kernel hangs, a clean PoE/12 V power cycle brings back whatever was already flashed.</li>
+        <li><strong>Avoid EDL bricking traps:</strong> Do not flash bootloader chains (<code>xbl</code>, <code>rpm</code>, <code>tz</code>, <code>hyp</code>, <code>aboot</code>) from phones (`LG G5` or `Mi 5`) onto an SP8096.</li>
+      </ul>
+      <p>Detailed recovery procedures live in <a href="https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Android/blob/main/docs/SAFETY.md">Solstice-Pod-Android <code>docs/SAFETY.md</code></a>.</p>
+    </section>
+
+    <section id="faq">
+      <h2>Frequently asked questions</h2>
+      <div class="story-list">
+        <div class="story-item">
+          <h3>Can I switch a Pod back and forth between Android 15 TV and Linux 6.12?</h3>
+          <p>Yes. Neither OS overwrites <code>persist</code>, <code>modem</code>, <code>bt_firmware</code>, or <code>aboot</code>. Using <strong>Pod Patcher</strong>, you can swap by flashing the other OS's <code>boot</code> + <code>system</code> (plus <code>recovery</code> and formatting <code>userdata</code>/<code>cache</code> when moving back to Android).</p>
+        </div>
+        <div class="story-item">
+          <h3>Why are prebuilt Linux images posted, while Android 15 TV is source-only?</h3>
+          <p>The Debian 12 Linux images are built from Linux <code>6.12.22</code> (GPL-2.0 source in <code>Solstice-Pod-Linux</code>), upstream Debian ARM64 packages, Docker CE, and unmodified upstream <code>non-free-firmware</code> packages. Android system builds rely on OEM/device vendor blobs (Qualcomm, LG, Xiaomi) that do not grant third-party redistribution rights, so <code>Solstice-Pod-Android</code> ships only original patches and reproducible build scripts.</p>
+        </div>
+        <div class="story-item">
+          <h3>Why does Android 15 playback stutter on AV1 video, or show <code>Tx: 1 Mbps</code> on Wi-Fi?</h3>
+          <p>Snapdragon 820 supports hardware Venus decoding for <strong>H.264</strong> and <strong>HEVC</strong> up to 4K@60 Hz, not AV1 (which drops to CPU decode). Selecting H.264/HEVC in streaming apps resolves it cleanly. Separately, Linux 4.4 <code>ath10k</code>'s <code>cmd wifi status</code> often reads <code>1 Mbps</code> at idle because <code>mac80211</code> reports a fallback rate until real TX traffic runs; 5 GHz link throughput up to <code>866 Mbps</code> Rx works normally.</p>
+        </div>
+        <div class="story-item">
+          <h3>Why does a USB flash drive feel slow in Linux Desktop compared to internal eMMC?</h3>
+          <p>USB 2.0 flash drives or readers negotiate at <code>480 Mb/s</code> on the Pod's <code>USB2742</code> hub (measured ~<code>24 MB/s</code> sequential read, causing <code>jbd2</code> pauses during heavy writes), whereas internal eMMC runs HS200 (~<code>136 MB/s</code>). For Linux desktop roots larger than <code>3 GiB</code>, use a verified <strong>SuperSpeed USB 3.0 SSD</strong> (<code>USB5742</code> 5 Gbps) or the Pod's <code>7 GiB</code> internal <code>userdata</code> partition.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span><a href="tools.html">&larr; Tools &amp; OpenPod</a></span>
+    <span><a href="index.html">Back to Start Here &rarr;</a></span>
+  </footer>
+
+  <div class="lightbox" id="lightbox"><img id="lightbox-img" src="" alt=""></div>
+  <script src="lightbox.js"></script>
+</body>
+</html>

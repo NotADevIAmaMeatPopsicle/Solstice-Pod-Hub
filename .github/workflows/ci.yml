@@ -1,0 +1,91 @@
+name: Repo Hygiene & DCO
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  dco:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout PR history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify DCO Signed-off-by on PR commits
+        run: |
+          BASE="${{ github.event.pull_request.base.sha }}"
+          HEAD="${{ github.event.pull_request.head.sha }}"
+          BAD=0
+          for c in $(git rev-list "$BASE..$HEAD"); do
+            if ! git log -1 --format=%B "$c" | grep -qE '^Signed-off-by: .+ <.+@.+>$'; then
+              echo "Missing DCO Signed-off-by trailer in commit $c"
+              BAD=1
+            fi
+          done
+          exit "$BAD"
+
+  hygiene:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check LF line endings, em-dashes, and local HTML links
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, sys
+          lf_exts = {".html", ".css", ".js", ".md", ".yml", ".yaml"}
+          bad_lf = []
+          bad_em = []
+          for p in pathlib.Path(".").rglob("*"):
+              if ".git" in p.parts or not p.is_file():
+                  continue
+              if p.suffix in lf_exts:
+                  raw = p.read_bytes()
+                  if b"\r\n" in raw:
+                      bad_lf.append(str(p))
+                  text = raw.decode("utf-8")
+                  if p.name != "ci.yml" and ("\u2014" in text or ("&" + "mdash;") in text):
+                      bad_em.append(str(p))
+          if bad_lf:
+              print("CRLF found:", bad_lf)
+              sys.exit(1)
+          if bad_em:
+              print("Em-dash found:", bad_em)
+              sys.exit(1)
+
+          docs = pathlib.Path("docs")
+          broken = []
+          for html in docs.glob("*.html"):
+              text = html.read_text(encoding="utf-8")
+              for attr, val in re.findall(r'(src|href)="([^"]+)"', text):
+                  if val.startswith(("http://", "https://", "mailto:", "#")):
+                      continue
+                  target = val.split("#", 1)[0]
+                  if target and not (docs / target).exists():
+                      broken.append((str(html), attr, val))
+          if broken:
+              print("Broken local links/assets:", broken)
+              sys.exit(1)
+          print("All LF, em-dash, and local HTML checks passed.")
+          PY
+
+      - name: Block accidental binaries and keys
+        run: |
+          python3 - <<'PY'
+          import pathlib, sys
+          forbidden = {".img", ".simg", ".raw", ".bin", ".ko", ".apk", ".zip", ".pem", ".key", ".pk8", ".exe"}
+          bad = [
+              str(p) for p in pathlib.Path(".").rglob("*")
+              if ".git" not in p.parts and p.is_file() and p.suffix.lower() in forbidden
+          ]
+          if bad:
+              print("Forbidden binary/key files detected:", bad)
+              sys.exit(1)
+          print("No forbidden binaries or keys found.")
+          PY

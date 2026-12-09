@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pod Patcher &amp; OpenPod · Solstice Pod Hub</title>
+  <meta name="description" content="Pod Patcher v0.2.2 cross-platform GUI flasher and OpenPod self-hosted wireless presentation, HDMI-IN, signage, and Fleet Controller suite for SP8096.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html">Solstice Pod <span>Hub</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Start Here</a>
+        <a href="hardware.html">Hardware</a>
+        <a href="android.html">Android 15 TV</a>
+        <a href="linux.html">Linux 6.12</a>
+        <a href="tools.html" class="active">Tools &amp; OpenPod</a>
+        <a href="safety.html">Safety &amp; FAQ</a>
+        <a href="https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Hub">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero compact">
+      <div>
+        <h1>Pod Patcher &amp; OpenPod</h1>
+        <p class="subtitle">Two companion tools built specifically for <code>SP8096</code>: one to back up, flash, and provision any Pod; one to turn it into an open-source conference-room appliance.</p>
+      </div>
+    </div>
+
+    <section id="patcher">
+      <h2>Pod Patcher (<code>v0.2.2</code>): Cross-Platform Flasher &amp; Provisioner</h2>
+      <p><strong><a href="https://github.com/NotADevIAmaMeatPopsicle/Pod-Patcher/releases/latest">Pod Patcher</a></strong> is a single-file native Rust desktop GUI (`eframe` / `egui`) for Windows, macOS, and Linux. You do not need Python, WSL, or manual shell loops to convert or maintain Pods.</p>
+      <ul>
+        <li><strong>Automatic Platform Tools &amp; Live Self-Checks:</strong> Detects USB drivers, <code>adb</code>, <code>fastboot</code>, and your image directory on startup, and can fetch Google's official Android Platform Tools automatically.</li>
+        <li><strong>Easy Mode &amp; Advanced Mode:</strong> Easy Mode flashes Android 15 TV cleanly with safe defaults (skipping phone setup, hiding phone status bars, locking landscape, disabling 12 phone/OEM apps, setting <code>0.5x</code> animations and muting click sounds). Advanced Mode unlocks granular toggles, Wireless ADB provisioning, per-partition backups, and confirmed restores.</li>
+        <li><strong>Dual OS + Ethernet/Wi-Fi Aware:</strong> Switches between <strong>Android 15 TV</strong> and <strong>Mainline Linux 6.12</strong> (safe RAM-boot or persistent <code>boot</code> + <code>system</code> eMMC flash), and detects LAN IPs on both <code>wlan0</code> and PoE+ <code>eth0</code>.</li>
+        <li><strong>App &amp; Stack Pickers:</strong> Downloads <strong>33 vetted Android TV apps</strong> directly from upstream releases, or deploys <strong>22 ARM64 Debian/Docker packages and Compose stacks</strong> (including <strong>OpenPod</strong> and <strong>OpenPod Fleet Controller</strong>) over native SSH.</li>
+      </ul>
+
+      <div class="grid-3">
+        <figure class="photo">
+          <img src="images/pod-patcher-install.png" alt="Pod Patcher Install &amp; Upgrade UI" class="contain">
+          <figcaption><strong>Install, Upgrade &amp; Self-Checks</strong>Guides clean installs, keep-data upgrades, and Linux RAM/eMMC flashing.</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="images/pod-patcher-apps.png" alt="Pod Patcher App Picker UI" class="contain">
+          <figcaption><strong>Vetted App &amp; Stack Pickers</strong>Fetches upstream Android TV APKs or provisions Linux apps/Docker via SSH.</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="images/pod-patcher-backup.png" alt="Pod Patcher SHA-256 Backup and Restore UI" class="contain">
+          <figcaption><strong>SHA-256 Backup &amp; Restore</strong>Dumps partitions with manifests and locks sensitive factory partitions by default.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="openpod">
+      <h2>OpenPod: Open-Source Room Collaboration &amp; HDMI-IN Suite</h2>
+      <p><strong><a href="https://github.com/NotADevIAmaMeatPopsicle/OpenPod">OpenPod</a></strong> is a zero-dependency static ARM64 Go binary (embedded web UI, REST API, MQTT bridge) that brings back the Solstice Pod's conference-room workflow on your own LAN with no cloud server or license fees:</p>
+      <ul>
+        <li><strong>Browser-Native Screen Sharing &amp; Markup:</strong> Guests scan the on-screen QR code (or open <code>https://&lt;pod-ip&gt;:8443/join.html</code>), enter the 4-digit Screen Key, and share via WebRTC (<code>getDisplayMedia()</code>) or draw live vector markup onto the display.</li>
+        <li><strong>Live 1080p60 Front HDMI-IN Compositor:</strong> On Mainline Linux <code>6.12</code>, discovers <code>TC358840</code> + <code>qcom-camss</code> automatically for live MJPEG display (`:8080/stream/hdmi.mjpg`), <code>QUAT_MI2S_TX</code> stereo audio loopback, and EDID profile switching.</li>
+        <li><strong>AirPlay, BYOM USB, Signage, CEC &amp; Home Assistant:</strong> Wraps <code>uxplay</code>, <code>usbip</code> for wireless camera/mic passthrough, ICS room calendars, HTML5 idle digital signage, HDMI-CEC TV power toggles, and automatic Home Assistant MQTT Discovery.</li>
+        <li><strong>Central Fleet Controller (<code>:8090</code>):</strong> Monitor and push bulk CEC power, EDID presets, Screen Key rotations, or digital signage URLs across mixed Linux 6.12 and Android 15 Pods.</li>
+      </ul>
+
+      <div class="grid-2">
+        <figure class="photo">
+          <img src="images/openpod-idle.png" alt="OpenPod idle TV welcome screen with QR code and Screen Key">
+          <figcaption><strong>Idle Welcome Screen</strong>Scannable LAN QR code, 4-digit Screen Key, status pills, and room schedule sidebar.</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="images/openpod-hdmi-stage.png" alt="OpenPod live 1080p HDMI-IN compositor and moderator controls">
+          <figcaption><strong>Live 1080p HDMI-IN Stage</strong>Compositor view with moderator approval, audio routing, vector ink, and tile dock.</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="images/openpod-join.png" alt="OpenPod browser presenter join and touchless markup client">
+          <figcaption><strong>Presenter WebRTC Join &amp; Markup</strong>Zero-install browser sharing, live drawing pad, and EDID / AirPlay / BYOM controls.</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="images/openpod-fleet.png" alt="OpenPod Fleet Controller managing multiple Pods">
+          <figcaption><strong>Central Fleet Controller</strong>Single dashboard overseeing Linux 6.12 and Android 15 Pods on your LAN.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span><a href="linux.html">&larr; Linux 6.12 &amp; Cluster</a></span>
+    <span><a href="safety.html">Next: Safety, Recovery &amp; FAQ &rarr;</a></span>
+  </footer>
+
+  <div class="lightbox" id="lightbox"><img id="lightbox-img" src="" alt=""></div>
+  <script src="lightbox.js"></script>
+</body>
+</html>
