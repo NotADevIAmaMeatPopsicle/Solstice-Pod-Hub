@@ -49,7 +49,7 @@
         <li>With power unplugged, peel back the 4 rubber feet on the bottom cover and remove the 4 screws.</li>
         <li>Plug a USB-C data cable from the Pod's front USB-C port to your host computer (keep the laptop-side connection ready).</li>
         <li>Hold the internal <code>S3</code> (<code>VOL-</code>) tactile switch right next to the front USB-C connector, plug in 12 V barrel power or PoE+, keep holding for 3 to 5 seconds, then release.</li>
-        <li>Verify <code>fastboot devices</code> (or Pod Patcher's <strong>Connected Pods</strong> bar) shows your Pod in <code>FASTBOOT</code> mode. On Windows, if Device Manager shows a yellow triangle (`VID_18D1&amp;PID_D00D`), select <strong>Android Bootloader Interface</strong> from the Google USB Driver.</li>
+        <li>Verify <code>fastboot devices</code> (or Pod Patcher's <strong>Connected Pods</strong> bar) shows your Pod in <code>FASTBOOT</code> mode. On Windows, if Device Manager shows a yellow triangle (<code>VID_18D1&amp;PID_D00D</code>), select <strong>Android Bootloader Interface</strong> from the Google USB Driver.</li>
       </ol>
     </section>
 
@@ -59,9 +59,9 @@
         <strong>Never overwrite factory partitions:</strong> Leave <code>persist</code>, <code>modem</code>, <code>bt_firmware</code>, <code>modemst1</code>, <code>modemst2</code>, and <code>aboot</code> untouched during OS installs or upgrades. Back them up once to safe storage with SHA-256 checksums before making changes.
       </div>
       <ul>
-        <li><strong>Stay under the <code>32 MB</code> (<code>0x2000000</code>) bootloader wall:</strong> Qualcomm <code>aboot</code> (Little Kernel) refuses to boot any <code>boot.img</code> whose uncompressed kernel + appended DTB exceeds <code>0x2000000</code>. Both repos include layout checkers (`check-image-layout.py` on Android, size headroom checks on Linux).</li>
+        <li><strong>Stay under the <code>32 MB</code> (<code>0x2000000</code>) bootloader wall:</strong> Qualcomm <code>aboot</code> (Little Kernel) refuses to boot any <code>boot.img</code> whose uncompressed kernel + appended DTB exceeds <code>0x2000000</code>. Both repos include layout checkers (<code>check-image-layout.py</code> on Android, size headroom checks on Linux).</li>
         <li><strong>Test custom images in RAM first:</strong> Run <code>fastboot boot &lt;test.img&gt;</code> on a single heatsink-equipped Pod before flashing to eMMC <code>boot</code>. If a test kernel hangs, a clean PoE/12 V power cycle brings back whatever was already flashed.</li>
-        <li><strong>Avoid EDL bricking traps:</strong> Do not flash bootloader chains (<code>xbl</code>, <code>rpm</code>, <code>tz</code>, <code>hyp</code>, <code>aboot</code>) from phones (`LG G5` or `Mi 5`) onto an SP8096.</li>
+        <li><strong>Avoid EDL bricking traps:</strong> Do not flash bootloader chains (<code>xbl</code>, <code>rpm</code>, <code>tz</code>, <code>hyp</code>, <code>aboot</code>) from phones (<code>LG G5</code> or <code>Mi 5</code>) onto an SP8096.</li>
       </ul>
       <p>Detailed recovery procedures live in <a href="https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Android/blob/main/docs/SAFETY.md">Solstice-Pod-Android <code>docs/SAFETY.md</code></a>.</p>
     </section>
@@ -79,7 +79,7 @@
         </div>
         <div class="story-item">
           <h3>Why does Android 15 playback stutter on AV1 video, or show <code>Tx: 1 Mbps</code> on Wi-Fi?</h3>
-          <p>Snapdragon 820 supports hardware Venus decoding for <strong>H.264</strong> and <strong>HEVC</strong> up to 4K@60 Hz, not AV1 (which drops to CPU decode). Selecting H.264/HEVC in streaming apps resolves it cleanly. Separately, Linux 4.4 <code>ath10k</code>'s <code>cmd wifi status</code> often reads <code>1 Mbps</code> at idle because <code>mac80211</code> reports a fallback rate until real TX traffic runs; 5 GHz link throughput up to <code>866 Mbps</code> Rx works normally.</p>
+          <p>Snapdragon 820 supports hardware Venus decoding for <strong>H.264</strong>, <strong>HEVC</strong>, and <strong>VP9</strong> up to 4K@60 Hz, not AV1 (which drops to slow CPU decode). Builds made with <code>Solstice-Pod-Android</code> <code>main</code> (post-<code>v0.2.0</code>) automatically disable Android 15's software AV1 decoders so apps like SmartTube and Plex auto-negotiate hardware H.264/HEVC/VP9 instead; on older builds, select H.264/HEVC in player settings. Separately, Linux 4.4 <code>ath10k</code>'s <code>cmd wifi status</code> often reads <code>1 Mbps</code> at idle because <code>mac80211</code> reports a fallback rate until real TX traffic runs; 5 GHz link throughput up to <code>866 Mbps</code> Rx works normally.</p>
         </div>
         <div class="story-item">
           <h3>Why does a USB flash drive feel slow in Linux Desktop compared to internal eMMC?</h3>

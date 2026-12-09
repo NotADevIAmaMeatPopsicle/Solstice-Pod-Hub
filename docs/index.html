@@ -75,12 +75,12 @@
         <div class="card">
           <div>
             <span class="tag ok">Local Collaboration</span>
-            <h3 style="margin-top: 10px;">OpenPod + Fleet Controller</h3>
-            <p>Brings back multi-user screen sharing, live front-panel HDMI-IN compositing, AirPlay, BYOM USB-IP, signage, room calendars, Home Assistant MQTT, and central Fleet management with no cloud subscription.</p>
+            <h3 style="margin-top: 10px;">OpenPod v1.0.0 (Android TV App)</h3>
+            <p>Self-contained Android TV APK (<code>io.openpod.tv</code>) bundling its Go server for frameless WebRTC screen sharing, scan-and-join QR auto-PIN, Touchless Markup, signage, room calendars, and Home Assistant MQTT with no cloud account.</p>
           </div>
           <div class="card-links">
             <a href="tools.html#openpod">Explore OpenPod</a>
-            <a href="https://github.com/NotADevIAmaMeatPopsicle/OpenPod">GitHub Repo</a>
+            <a href="https://github.com/NotADevIAmaMeatPopsicle/OpenPod/releases/tag/v1.0.0">v1.0.0 APK Release</a>
           </div>
         </div>
 
@@ -88,7 +88,7 @@
           <div>
             <span class="tag ok">Required Utility</span>
             <h3 style="margin-top: 10px;">Pod Patcher Desktop App (v0.2.2)</h3>
-            <p>Single-file Windows, macOS, and Linux Rust GUI that checks USB drivers, fetches Android Platform Tools, flashes/upgrades Android or Linux, takes SHA-256 backups, and installs 33 Android TV apps or 22 Linux/Docker tools.</p>
+            <p>Single-file Windows, macOS, and Linux Rust GUI that checks USB drivers, fetches Android Platform Tools, flashes/upgrades Android or Linux, takes SHA-256 backups, and installs 34 Android TV apps (including OpenPod) or 20 Linux/Docker tools.</p>
           </div>
           <div class="card-links">
             <a href="tools.html#patcher">See Pod Patcher guide</a>
@@ -134,8 +134,8 @@
           <tbody>
             <tr>
               <td><strong><a href="https://github.com/NotADevIAmaMeatPopsicle/Pod-Patcher">Pod-Patcher</a></strong></td>
-              <td>Single-file Rust GUI flasher, keep-data upgrader, SHA-256 backup/restore, Android TV app downloader (33 apps), Linux SSH/Docker stack installer (22 items including OpenPod)</td>
-              <td><a href="https://github.com/NotADevIAmaMeatPopsicle/Pod-Patcher/releases/tag/v0.2.2"><code>v0.2.2</code></a> (prebuilt Windows/macOS/Linux binaries)</td>
+              <td>Single-file Rust GUI flasher, keep-data upgrader, SHA-256 backup/restore, Android TV app downloader (34 apps including OpenPod), Linux SSH/Docker stack installer (20 items)</td>
+              <td><a href="https://github.com/NotADevIAmaMeatPopsicle/Pod-Patcher/releases/tag/v0.2.2"><code>v0.2.2</code></a> release + <code>main</code> updates</td>
             </tr>
             <tr>
               <td><strong><a href="https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Android">Solstice-Pod-Android</a></strong></td>
@@ -149,8 +149,8 @@
             </tr>
             <tr>
               <td><strong><a href="https://github.com/NotADevIAmaMeatPopsicle/OpenPod">OpenPod</a></strong></td>
-              <td>Zero-dependency static ARM64 Go collaboration suite: WebRTC sharing, live <code>TC358840</code> HDMI-IN compositor, AirPlay, BYOM USB-IP, signage, MQTT, and central Fleet Controller</td>
-              <td><code>main</code> (single-binary Go build or Pod Patcher 1-click install)</td>
+              <td>Self-contained Android TV wireless collaboration APK (<code>io.openpod.tv</code>): bundled static Go engine, scan-and-join QR auto-PIN, WebRTC, Touchless Markup, signage, calendar, and MQTT (Phase 2 HDMI-IN planned)</td>
+              <td><a href="https://github.com/NotADevIAmaMeatPopsicle/OpenPod/releases/tag/v1.0.0"><code>v1.0.0</code></a> (signed <code>openpod-tv.apk</code>)</td>
             </tr>
           </tbody>
         </table>

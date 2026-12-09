@@ -20,7 +20,7 @@ The central guide and documentation portal for reclaiming retired **Mersive Sols
 | **[Pod-Patcher](https://github.com/NotADevIAmaMeatPopsicle/Pod-Patcher)** | Cross-platform Rust GUI flasher, keep-data upgrader, backup/restore tool, Android TV & Linux/Docker app picker | **[`v0.2.2`](https://github.com/NotADevIAmaMeatPopsicle/Pod-Patcher/releases/tag/v0.2.2)** |
 | **[Solstice-Pod-Android](https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Android)** | Reproducible Android 15 (LineageOS 22.2) TV port (`4K@60`, HDMI-CEC, tuned clocks/thermals, `0001-0028` patches) | **[`v0.2.0`](https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Android/releases/tag/v0.2.0)** |
 | **[Solstice-Pod-Linux](https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Linux)** | Mainline Linux `6.12.22` LTS kernel/DTS port, `TC358840` 1080p60 + `QUAT_MI2S` HDMI-IN capture, 5-Pod cluster, prebuilt Debian 12 images | **[`linux-v0.1.1`](https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Linux/releases/tag/linux-v0.1.1)** |
-| **[OpenPod](https://github.com/NotADevIAmaMeatPopsicle/OpenPod)** | Single static ARM64 Go collaboration, HDMI-IN compositor, signage, AirPlay, BYOM USB, Home Assistant MQTT, and Fleet Controller suite | **Active (`main`)** |
+| **[OpenPod](https://github.com/NotADevIAmaMeatPopsicle/OpenPod)** | Self-contained Android TV (`io.openpod.tv`) wireless screen sharing, scan-and-join QR, Touchless Markup, signage, calendar, and Home Assistant MQTT APK | **[`v1.0.0`](https://github.com/NotADevIAmaMeatPopsicle/OpenPod/releases/tag/v1.0.0)** |
 
 ## Site Pages (`docs/`)
 
@@ -28,5 +28,5 @@ The central guide and documentation portal for reclaiming retired **Mersive Sols
 - `docs/hardware.html`: `Inforce MER-6641` / `SP8096` teardown, PCB photos, `P9` UART / `SW1` continuity readings, eMMC & USB 3.0 storage notes
 - `docs/android.html`: Android 15 TV bring-up, tuned performance/stress test numbers, and media codec notes
 - `docs/linux.html`: Debian 12 stable baseline, live `TC358840` HDMI-IN pipeline, 5-Pod cluster showcase, and experimental CPU OPP / Ubuntu 26.04 tracks
-- `docs/tools.html`: Pod Patcher walkthrough and OpenPod collaboration / Fleet Controller guide
+- `docs/tools.html`: Pod Patcher walkthrough and OpenPod Android TV wireless collaboration guide
 - `docs/safety.html`: Enclosure teardown, `VOL-` (`S3`) fastboot recovery, `persist`/`modem`/`bt_firmware` backup rules, and technical FAQ

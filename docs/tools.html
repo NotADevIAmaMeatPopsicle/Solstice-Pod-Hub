@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pod Patcher &amp; OpenPod · Solstice Pod Hub</title>
-  <meta name="description" content="Pod Patcher v0.2.2 cross-platform GUI flasher and OpenPod self-hosted wireless presentation, HDMI-IN, signage, and Fleet Controller suite for SP8096.">
+  <meta name="description" content="Pod Patcher cross-platform GUI flasher and OpenPod v1.0.0 standalone Android TV wireless screen sharing, Touchless Markup, signage, and Home Assistant MQTT app for SP8096.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -33,12 +33,12 @@
 
     <section id="patcher">
       <h2>Pod Patcher (<code>v0.2.2</code>): Cross-Platform Flasher &amp; Provisioner</h2>
-      <p><strong><a href="https://github.com/NotADevIAmaMeatPopsicle/Pod-Patcher/releases/latest">Pod Patcher</a></strong> is a single-file native Rust desktop GUI (`eframe` / `egui`) for Windows, macOS, and Linux. You do not need Python, WSL, or manual shell loops to convert or maintain Pods.</p>
+      <p><strong><a href="https://github.com/NotADevIAmaMeatPopsicle/Pod-Patcher/releases/latest">Pod Patcher</a></strong> is a single-file native Rust desktop GUI (<code>eframe</code> / <code>egui</code>) for Windows, macOS, and Linux. You do not need Python, WSL, or manual shell loops to convert or maintain Pods.</p>
       <ul>
         <li><strong>Automatic Platform Tools &amp; Live Self-Checks:</strong> Detects USB drivers, <code>adb</code>, <code>fastboot</code>, and your image directory on startup, and can fetch Google's official Android Platform Tools automatically.</li>
-        <li><strong>Easy Mode &amp; Advanced Mode:</strong> Easy Mode flashes Android 15 TV cleanly with safe defaults (skipping phone setup, hiding phone status bars, locking landscape, disabling 12 phone/OEM apps, setting <code>0.5x</code> animations and muting click sounds). Advanced Mode unlocks granular toggles, Wireless ADB provisioning, per-partition backups, and confirmed restores.</li>
+        <li><strong>Easy Mode &amp; Advanced Mode:</strong> Easy Mode flashes Android 15 TV cleanly with safe defaults (skipping phone setup, hiding phone status bars, locking landscape, disabling 12 phone/OEM apps, setting <code>0.5x</code> animations, muting click sounds, and setting <code>15/15</code> HDMI media volume). Advanced Mode unlocks granular toggles, Wireless ADB provisioning, per-partition backups, and confirmed restores.</li>
         <li><strong>Dual OS + Ethernet/Wi-Fi Aware:</strong> Switches between <strong>Android 15 TV</strong> and <strong>Mainline Linux 6.12</strong> (safe RAM-boot or persistent <code>boot</code> + <code>system</code> eMMC flash), and detects LAN IPs on both <code>wlan0</code> and PoE+ <code>eth0</code>.</li>
-        <li><strong>App &amp; Stack Pickers:</strong> Downloads <strong>33 vetted Android TV apps</strong> directly from upstream releases, or deploys <strong>22 ARM64 Debian/Docker packages and Compose stacks</strong> (including <strong>OpenPod</strong> and <strong>OpenPod Fleet Controller</strong>) over native SSH.</li>
+        <li><strong>App &amp; Stack Pickers:</strong> Downloads <strong>34 vetted Android TV apps</strong> directly from upstream releases (including <strong>OpenPod</strong>), or deploys <strong>20 ARM64 Debian/Docker packages and Compose stacks</strong> over native SSH.</li>
       </ul>
 
       <div class="grid-3">
@@ -58,31 +58,31 @@
     </section>
 
     <section id="openpod">
-      <h2>OpenPod: Open-Source Room Collaboration &amp; HDMI-IN Suite</h2>
-      <p><strong><a href="https://github.com/NotADevIAmaMeatPopsicle/OpenPod">OpenPod</a></strong> is a zero-dependency static ARM64 Go binary (embedded web UI, REST API, MQTT bridge) that brings back the Solstice Pod's conference-room workflow on your own LAN with no cloud server or license fees:</p>
+      <h2>OpenPod (<code>v1.0.0</code>): Standalone Android TV Collaboration App</h2>
+      <p><strong><a href="https://github.com/NotADevIAmaMeatPopsicle/OpenPod/releases/tag/v1.0.0">OpenPod</a></strong> (<code>io.openpod.tv</code>) is a self-contained Android TV APK that compiles and embeds its zero-dependency ARM64 Go server (<code>libopenpod.so</code>) directly inside the app package. Install one APK, open it from the TV launcher, and turn an Android 15 Pod into a local presentation room with no <code>adb</code> daemon scripts and no cloud account:</p>
       <ul>
-        <li><strong>Browser-Native Screen Sharing &amp; Markup:</strong> Guests scan the on-screen QR code (or open <code>https://&lt;pod-ip&gt;:8443/join.html</code>), enter the 4-digit Screen Key, and share via WebRTC (<code>getDisplayMedia()</code>) or draw live vector markup onto the display.</li>
-        <li><strong>Live 1080p60 Front HDMI-IN Compositor:</strong> On Mainline Linux <code>6.12</code>, discovers <code>TC358840</code> + <code>qcom-camss</code> automatically for live MJPEG display (`:8080/stream/hdmi.mjpg`), <code>QUAT_MI2S_TX</code> stereo audio loopback, and EDID profile switching.</li>
-        <li><strong>AirPlay, BYOM USB, Signage, CEC &amp; Home Assistant:</strong> Wraps <code>uxplay</code>, <code>usbip</code> for wireless camera/mic passthrough, ICS room calendars, HTML5 idle digital signage, HDMI-CEC TV power toggles, and automatic Home Assistant MQTT Discovery.</li>
-        <li><strong>Central Fleet Controller (<code>:8090</code>):</strong> Monitor and push bulk CEC power, EDID presets, Screen Key rotations, or digital signage URLs across mixed Linux 6.12 and Android 15 Pods.</li>
+        <li><strong>Scan-and-Join QR &amp; Frameless TV Stage:</strong> <code>DisplayActivity</code> hides the Android status bar, taskbar, and URL bars cleanly. Scanning the TV QR code redirects HTTP <code>:8080/join</code> to HTTPS <code>:8443/join.html?pin=...</code>, fills the 4-digit Screen Key automatically, and shares desktop browser screens via WebRTC (<code>getDisplayMedia()</code>) using hardware <code>VP8</code> decode.</li>
+        <li><strong>WebView mDNS &amp; Autoplay Fixes Built In:</strong> Server-side <code>rewriteMDNS()</code> rewrites laptop <code>.local</code> ICE candidates to LAN IPs, single-user shares expand edge-to-edge with 3-second auto-hiding controls, TV toasts confirm connect/disconnect events, and presenters get an explicit <strong>Disconnect</strong> button.</li>
+        <li><strong>TV Remote Settings &amp; Background Persistence:</strong> Pressing <code>MENU</code> opens a D-pad <strong>OpenPod Settings</strong> drawer. Backing out keeps <code>OpenPodService</code> running in the background with a persistent notification (<code>Resume</code> / <code>Stop OpenPod</code>) and an optional compact corner badge over other apps.</li>
+        <li><strong>Markup, Schedules, Signage &amp; MQTT:</strong> Includes Touchless Markup vector ink from any joined phone or laptop, ICS room calendars, HTML5 digital signage overlay, Home Assistant MQTT auto-discovery, and dynamic LAN IP TLS certificate refresh. Front-panel <code>TC358840</code> HDMI-IN displays as <strong>HDMI-IN Phase 2</strong> until the camera-enabled Android kernel ships in <code>Solstice-Pod-Android</code>.</li>
       </ul>
 
       <div class="grid-2">
         <figure class="photo">
-          <img src="images/openpod-idle.png" alt="OpenPod idle TV welcome screen with QR code and Screen Key">
-          <figcaption><strong>Idle Welcome Screen</strong>Scannable LAN QR code, 4-digit Screen Key, status pills, and room schedule sidebar.</figcaption>
+          <img src="images/openpod-idle.png" alt="OpenPod Android TV idle screen with scan-and-join QR code and Screen Key">
+          <figcaption><strong>Frameless Welcome Screen</strong>Scannable scan-and-join QR code, 4-digit Screen Key, room schedule, and Android TV capability pills.</figcaption>
         </figure>
         <figure class="photo">
-          <img src="images/openpod-hdmi-stage.png" alt="OpenPod live 1080p HDMI-IN compositor and moderator controls">
-          <figcaption><strong>Live 1080p HDMI-IN Stage</strong>Compositor view with moderator approval, audio routing, vector ink, and tile dock.</figcaption>
+          <img src="images/openpod-webrtc-stage.png" alt="OpenPod full-screen hardware WebRTC share stage with auto-hidden controls">
+          <figcaption><strong>Edge-to-Edge WebRTC Stage</strong>Hardware-decoded full-screen sharing with 3-second auto-hiding HUD controls.</figcaption>
         </figure>
         <figure class="photo">
-          <img src="images/openpod-join.png" alt="OpenPod browser presenter join and touchless markup client">
-          <figcaption><strong>Presenter WebRTC Join &amp; Markup</strong>Zero-install browser sharing, live drawing pad, and EDID / AirPlay / BYOM controls.</figcaption>
+          <img src="images/openpod-settings.png" alt="OpenPod native D-pad Settings drawer on Android TV">
+          <figcaption><strong>TV Remote Settings Drawer</strong>D-pad drawer with live IP/PIN status, Rotate PIN, background toggles, signage, calendar, and MQTT config.</figcaption>
         </figure>
         <figure class="photo">
-          <img src="images/openpod-fleet.png" alt="OpenPod Fleet Controller managing multiple Pods">
-          <figcaption><strong>Central Fleet Controller</strong>Single dashboard overseeing Linux 6.12 and Android 15 Pods on your LAN.</figcaption>
+          <img src="images/openpod-bg-indicator.png" alt="Projectivy launcher showing OpenPod app banner and floating background pill">
+          <figcaption><strong>Background Service Pill</strong>Optional corner badge over Android TV apps lets users resume or stop OpenPod anytime.</figcaption>
         </figure>
       </div>
     </section>

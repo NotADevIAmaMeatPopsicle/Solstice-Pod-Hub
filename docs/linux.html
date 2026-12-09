@@ -39,10 +39,10 @@
 
     <section id="baseline">
       <h2>Verified Debian 12 baseline (<code>linux-v0.1.1</code>)</h2>
-      <p>The stable release images hosted at <a href="https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Linux/releases/tag/linux-v0.1.1"><code>Solstice-Pod-Linux linux-v0.1.1</code></a> ship in two flavors sharing a single AOSP-signed boot image (`729.6 MHz` baseline CPU cap and `214 MHz` GPU cap until upstream `cpr3` voltage scaling lands):</p>
+      <p>The stable release images hosted at <a href="https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Linux/releases/tag/linux-v0.1.1"><code>Solstice-Pod-Linux linux-v0.1.1</code></a> ship in two flavors sharing a single AOSP-signed boot image (<code>729.6 MHz</code> baseline CPU cap and <code>214 MHz</code> GPU cap until upstream <code>cpr3</code> voltage scaling lands):</p>
       <ul>
-        <li><strong>Linux Desktop (<code>pod-linux612-desktop-rootfs.simg</code> / <code>pod-linux612-desktop-usb.img.gz</code>):</strong> Debian 12 ARM64 + XFCE4 with hardware-accelerated Mesa <code>freedreno</code> (<code>FD530</code>), Dual HDMI (`HDMI-A-1` + `ADV7533` `HDMI-A-2`), stereo HDMI TV audio, Venus 4K codec, Wi-Fi, Bluetooth 4.2, GbE, and Chromium. Fits inside <code>3072 MiB</code> eMMC <code>system</code> or boots straight from USB 3.0.</li>
-        <li><strong>Linux Server (<code>pod-linux612-server-rootfs.simg</code>):</strong> Minimal headless Debian 12 ARM64 with official <strong>Docker CE + Compose v2</strong> (`iptables-legacy`, `iptable_raw`, `ip_vs`, `vxlan`, `br_netfilter`), SSH, and USB-C COM serial console (`ttyGS0`).</li>
+        <li><strong>Linux Desktop (<code>pod-linux612-desktop-rootfs.simg</code> / <code>pod-linux612-desktop-usb.img.gz</code>):</strong> Debian 12 ARM64 + XFCE4 with hardware-accelerated Mesa <code>freedreno</code> (<code>FD530</code>), Dual HDMI (<code>HDMI-A-1</code> + <code>ADV7533</code> <code>HDMI-A-2</code>), stereo HDMI TV audio, Venus 4K codec, Wi-Fi, Bluetooth 4.2, GbE, and Chromium. Fits inside <code>3072 MiB</code> eMMC <code>system</code> or boots straight from USB 3.0.</li>
+        <li><strong>Linux Server (<code>pod-linux612-server-rootfs.simg</code>):</strong> Minimal headless Debian 12 ARM64 with official <strong>Docker CE + Compose v2</strong> (<code>iptables-legacy</code>, <code>iptable_raw</code>, <code>ip_vs</code>, <code>vxlan</code>, <code>br_netfilter</code>), SSH, and USB-C COM serial console (<code>ttyGS0</code>).</li>
       </ul>
 
       <div class="grid-2">
@@ -59,17 +59,17 @@
 
     <section id="hdmi-in">
       <h2>Front-panel HDMI-IN (<code>TC358840</code> video + stereo audio)</h2>
-      <p>Getting the front HDMI input port capturing smoothly on mainline Linux required bringing up Toshiba's <code>TC358840</code> CSI-2 bridge alongside Qualcomm's <code>qcom-camss</code> pipeline (`CSIPHY0 -> CSID0 -> ISPIF0 -> VFE0 RDI0` at `360 MHz` CSI-2 DDR) and discovering that the bridge's I2S master lines are physically wired to APQ8096 **`QUAT_MI2S`** (`gpio57` MCLK, `gpio58` BCLK, `gpio59` WS, `gpio60` SD0).</p>
+      <p>Getting the front HDMI input port capturing smoothly on mainline Linux required bringing up Toshiba's <code>TC358840</code> CSI-2 bridge alongside Qualcomm's <code>qcom-camss</code> pipeline (<code>CSIPHY0 -&gt; CSID0 -&gt; ISPIF0 -&gt; VFE0 RDI0</code> at <code>360 MHz</code> CSI-2 DDR) and discovering that the bridge's I2S master lines are physically wired to APQ8096 <strong><code>QUAT_MI2S</code></strong> (<code>gpio57</code> MCLK, <code>gpio58</code> BCLK, <code>gpio59</code> WS, <code>gpio60</code> SD0).</p>
       <ul>
         <li><strong>Video:</strong> Sustained <strong>1920x1080 UYVY @ 59.98 fps</strong> with zero overflows and zero SMMU faults.</li>
-        <li><strong>Audio:</strong> Simultaneous 48 kHz 2-channel stereo capture (`QUATERNARY_MI2S_TX` slave -&gt; `MultiMedia3 Mixer QUAT_MI2S_TX` -&gt; `hw:0,2`).</li>
-        <li>See <a href="https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Linux/tree/main/hdmi-capture">Solstice-Pod-Linux <code>hdmi-capture/</code></a> for patches and pipeline commands, or deploy <a href="tools.html#openpod">OpenPod</a> to stream it straight to a browser/TV.</li>
+        <li><strong>Audio:</strong> Simultaneous 48 kHz 2-channel stereo capture (<code>QUATERNARY_MI2S_TX</code> slave -&gt; <code>MultiMedia3 Mixer QUAT_MI2S_TX</code> -&gt; <code>hw:0,2</code>).</li>
+        <li>See <a href="https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Linux/tree/main/hdmi-capture">Solstice-Pod-Linux <code>hdmi-capture/</code></a> for patches and live <code>v4l2-ctl</code> / <code>media-ctl</code> / ALSA capture commands.</li>
       </ul>
     </section>
 
     <section id="cluster">
       <h2>5-Pod bare-metal cluster (20 Kryo cores, PoE+ powered)</h2>
-      <p>Because each SP8096 runs Gigabit Ethernet with PoE+ (802.3at), a stack of retired Pods plugs straight into a PoE+ switch with single-cable power and networking. Unlocking unused <code>userdata</code> (`7 GiB` for Docker) and <code>sti</code> (`4 GiB` for shared cache), pinning unique <code>AR8151</code> MAC addresses, and building `xt_REDIRECT` + IPVS conntrack gave full Docker Swarm routing-mesh support across all five units.</p>
+      <p>Because each SP8096 runs Gigabit Ethernet with PoE+ (802.3at), a stack of retired Pods plugs straight into a PoE+ switch with single-cable power and networking. Unlocking unused <code>userdata</code> (<code>7 GiB</code> for Docker) and <code>sti</code> (<code>4 GiB</code> for shared cache), pinning unique <code>AR8151</code> MAC addresses, and building <code>xt_REDIRECT</code> + IPVS conntrack gave full Docker Swarm routing-mesh support across all five units.</p>
 
       <div class="grid-2">
         <figure class="photo">
