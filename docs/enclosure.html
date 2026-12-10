@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D Enclosure &amp; PCB Measurements (C64C D2) · Solstice Pod Hub</title>
+  <meta name="description" content="Ruler-calibrated SP8096 (Inforce MER-6641) PCB &amp; heatsink measurements plus custom 1986 C64C-styled SLA resin thin-client enclosure STL files with 3-button L-foot plungers.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="index.html">Solstice Pod <span>Hub</span></a>
+      <nav class="nav-links">
+        <a href="index.html">Start Here</a>
+        <a href="hardware.html">Hardware</a>
+        <a href="android.html">Android 15 TV</a>
+        <a href="linux.html">Linux 6.12</a>
+        <a href="tools.html">Tools &amp; OpenPod</a>
+        <a href="enclosure.html" class="active">3D Enclosure</a>
+        <a href="safety.html">Safety &amp; FAQ</a>
+        <a href="https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Hub">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero compact">
+      <div>
+        <h1>3D Enclosure &amp; PCB Measurements</h1>
+        <p class="subtitle">Variation D2 (1986 C64C stepped wedge): slim SLA-resin desktop thin-client case engineered around the real <code>SP8096</code> (<code>MER-6641</code>) PCB, untouched cast heatsink, and 3-button fastboot plunger cluster.</p>
+        <div class="pills">
+          <span class="pill green">158.75 x 79.38 mm PCB</span>
+          <span class="pill">Untouched Stock Heatsink</span>
+          <span class="pill blue">3-Key VOL+/VOL-/PWR L-Foot</span>
+          <span class="pill">SLA Resin / Photon Mono M7</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout warn">
+      <strong>Prototype status (digital fit verified, physical print test pending):</strong> All five STLs are verified single-body watertight meshes (<code>manifold3d</code>) sized inside the <code>218.88 x 122.88 x 200.0 mm</code> Anycubic Photon Mono M7 build volume, with clearances tuned for Standard 405 nm resin. Print <a href="downloads/c64c-d2/00_fit_check_tray_and_3key_jig.stl" download><code>00_fit_check_tray_and_3key_jig.stl</code></a> and <a href="downloads/c64c-d2/03_c64c_d2_3key_stems_and_caps.stl" download><code>03_c64c_d2_3key_stems_and_caps.stl</code></a> first to check your board fit and L-foot click before printing the full top and bottom shells.
+    </div>
+
+    <section id="measurements">
+      <h2>Verified Bare-PCB &amp; Heatsink Measurements</h2>
+      <p>Coordinate datum: <code>X = 0.0 mm</code> at the antenna / HDMI-IN / HDMI 1 short edge (<code>X = 158.75 mm</code> at the PoE+ edge), <code>Y = 0.0 mm</code> at the front long edge (<code>Y = 79.38 mm</code> at the rear I/O edge), and <code>Z = 0.0 mm</code> at the top surface of the PCB (<code>Z = -1.60 mm</code> bottom surface). Scales were cross-checked across top, bottom, and side-profile ruler photos against the <code>11.5 x 13.0 mm</code> JEDEC <code>U39</code> eMMC package.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Mechanical Feature</th>
+              <th>Observed Dimension / Coordinate (mm)</th>
+              <th>Designed Shell / Clearance Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Bare PCB (<code>ASSY_003304_REVP2</code>)</strong></td>
+              <td><code>158.75 x 79.38 x 1.60</code> (<code>6.25" x 3.125"</code>)</td>
+              <td>Outer C64C shell <code>194.5 x 90.5 x 33.2 mm</code> (<code>2.60 mm</code> standard-resin walls)</td>
+            </tr>
+            <tr>
+              <td><strong>Underside Clearance (<code>-Z</code>)</strong></td>
+              <td>Surface-mount <code>2R2</code> / <code>1R3</code> inductors &amp; front LEDs (<code>DS4-DS8</code>)</td>
+              <td><code>5.40 mm</code> clear below PCB bottom (<code>CAVITY_Z_BOT = -7.0 mm</code>, floor <code>Z = -9.6 mm</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>Stock Cast Heatsink</strong></td>
+              <td>Main body <code>X = 2.2..152.5</code>, <code>Y = 9.3..56.9</code>; left tab <code>X = -15.5..0.0</code> (<code>Y = 33.3..49.1</code>); slab underside <code>Z = 8.0</code>, top <code>Z = 13.5..14.5</code></td>
+              <td>Reused untouched with dedicated tray tab support and <code>1.80 mm</code> L-foot air gap below <code>Z = 8.0 mm</code></td>
+            </tr>
+            <tr>
+              <td><strong>PoE+ Vertical Daughterboard</strong></td>
+              <td>Overhangs right edge to <code>X = 165.5</code> (<code>Y = 8.5..71.5</code>), height <code>Z ~ 17.5</code></td>
+              <td>Internal cavity cleared to <code>X = 172.4</code>, roof ceiling <code>Z = 18.0..21.0 mm</code></td>
+            </tr>
+            <tr>
+              <td><strong>PCB Mounting Holes (<code>6x</code>)</strong></td>
+              <td><code>(3.46, 3.71)</code>, <code>(2.92, 75.77)</code>, <code>(154.91, 3.54)</code>, <code>(156.72, 77.17, 2.6 dia)</code>, <code>(83.20, 6.64)</code>, <code>(82.33, 53.60)</code></td>
+              <td>Six bottom datum standoffs with <code>0.25 mm</code> radial slip alignment pins plus 3 top corner clamping bosses</td>
+            </tr>
+            <tr>
+              <td><strong>3 Tactile Switches (<code>S5/S3/S4</code>)</strong></td>
+              <td><code>VOL+ (87.3, 15.0)</code>, <code>VOL- (93.8, 15.0)</code>, <code>PWR (100.3, 15.0)</code>; nub top <code>Z ~ 2.40</code> (overhung by heatsink)</td>
+              <td>Chimneys drop down the clear PCB strip at <code>Y = 5.3</code> (<code>4.30 x 4.30 mm</code> bore, <code>0.35 mm</code> radial clearance), reach under heatsink to <code>Y = 15.0</code> (<code>0.25 mm</code> idle gap, <code>0.70 mm</code> hard travel stop)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 style="margin-top: 22px;">Port Centerlines &amp; Cutouts (Standard 405 nm Resin: +1.30 mm Width Margin)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Edge</th>
+              <th>Port</th>
+              <th>X Center (mm)</th>
+              <th>Measured Shell (W x H mm)</th>
+              <th>Cutout Type in Shell</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Front (<code>Y = 0</code>)</td>
+              <td><strong>HDMI-IN</strong> (<code>J11</code>)</td>
+              <td><code>28.50</code></td>
+              <td><code>16.0 x 6.5</code></td>
+              <td>Lower tray drop-in U-slot (<code>17.3 mm</code> wide)</td>
+            </tr>
+            <tr>
+              <td>Front (<code>Y = 0</code>)</td>
+              <td><strong>USB-C OTG</strong> (<code>J12</code>)</td>
+              <td><code>61.00</code></td>
+              <td><code>9.0 x 3.5</code></td>
+              <td>Lower tray drop-in U-slot (<code>10.3 mm</code> wide)</td>
+            </tr>
+            <tr>
+              <td>Rear (<code>Y = 79.38</code>)</td>
+              <td><strong>HDMI Out 1</strong> (<code>J1</code>)</td>
+              <td><code>13.75</code></td>
+              <td><code>15.6 x 6.5</code></td>
+              <td>Lower tray drop-in U-slot (<code>16.9 mm</code> wide)</td>
+            </tr>
+            <tr>
+              <td>Rear (<code>Y = 79.38</code>)</td>
+              <td><strong>HDMI Out 2</strong> (<code>J2</code>)</td>
+              <td><code>38.50</code></td>
+              <td><code>15.6 x 6.5</code></td>
+              <td>Lower tray drop-in U-slot (<code>16.9 mm</code> wide)</td>
+            </tr>
+            <tr>
+              <td>Rear (<code>Y = 79.38</code>)</td>
+              <td><strong>USB 3.0 #1</strong> (<code>J4</code>)</td>
+              <td><code>61.25</code></td>
+              <td><code>14.6 x 7.5</code></td>
+              <td>Lower tray drop-in U-slot (<code>15.9 mm</code> wide)</td>
+            </tr>
+            <tr>
+              <td>Rear (<code>Y = 79.38</code>)</td>
+              <td><strong>USB 3.0 #2</strong> (<code>J5</code>)</td>
+              <td><code>80.25</code></td>
+              <td><code>14.6 x 7.5</code></td>
+              <td>Lower tray drop-in U-slot (<code>15.9 mm</code> wide)</td>
+            </tr>
+            <tr>
+              <td>Rear (<code>Y = 79.38</code>)</td>
+              <td><strong>3.5 mm Audio</strong> (<code>J6</code>)</td>
+              <td><code>97.50</code></td>
+              <td><code>7.2 x 6.0</code></td>
+              <td>Lower tray drop-in U-slot (<code>8.5 mm</code> wide)</td>
+            </tr>
+            <tr>
+              <td>Rear (<code>Y = 79.38</code>)</td>
+              <td><strong>12 V DC Barrel</strong> (<code>J3</code>)</td>
+              <td><code>111.75</code></td>
+              <td><code>9.5 x 11.0</code></td>
+              <td>Lower U-slot + upper arch notch (<code>10.8 mm</code> wide)</td>
+            </tr>
+            <tr>
+              <td>Rear (<code>Y = 79.38</code>)</td>
+              <td><strong>PoE+ RJ45</strong> (<code>J7</code>)</td>
+              <td><code>132.00</code></td>
+              <td><code>17.0 x 13.6</code></td>
+              <td>Lower U-slot + upper arch notch (<code>18.3 mm</code> wide)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2" style="margin-top: 22px;">
+        <figure class="photo">
+          <img src="images/enclosure/enclosure-pcb-ortho-grid.jpg" alt="Orthographic 158.75 x 79.38 mm grid overlaid on the bare SP8096 top PCB">
+          <figcaption><strong>Orthographic PCB Calibration (158.75 x 79.38 mm)</strong>5 mm and 10 mm reference grid mapped onto the bare <code>MER-6641</code> top side.</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="images/enclosure/enclosure-heatsink-ortho-grid.jpg" alt="Orthographic grid overlaid on SP8096 PCB with the stock cast aluminum heatsink installed">
+          <figcaption><strong>Seated Cast-Heatsink Footprint</strong>Shows the <code>-15.5 mm</code> left mounting tab and how <code>Y = 9.3 mm</code> overhangs <code>S5</code>/<code>S3</code>/<code>S4</code> at <code>Y = 15.0 mm</code> while leaving <code>Y = 5.3 mm</code> clear.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="design">
+      <h2>Variation D2: 1986 C64C Stepped Wedge Design</h2>
+      <p>Inspired by the 1986 Commodore 64C wedge aesthetic, the enclosure separates cleanly at <code>Z = 10.50 mm</code>. Four corner pillars use bottom-entry <code>M2.5 x 16 mm</code> socket-head screws feeding into inward-facing captive hex-nut pockets so the cream upper shell stays completely screwless. Passive horizontal vent slots span directly over the cast heatsink deck, paired with a recessed <code>70 x 6.8 mm</code> nameplate groove, rectangular status LED window, and external access to <code>VOL+</code>, middle fastboot <code>VOL-</code>, and <code>PWR</code>.</p>
+
+      <div class="grid-2">
+        <figure class="photo">
+          <img src="images/enclosure/enclosure-d2-concept.jpg" alt="Illustrative concept render of the Variation D2 1986 C64C stepped wedge enclosure">
+          <figcaption><strong>Illustrative Concept Render (Style Reference)</strong>Design direction showing cream C64C top wedge, espresso lower tray, rear vents, badge strip, and keycap switch style (not fabrication CAD).</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="images/enclosure/enclosure-d2-lfoot-section.png" alt="Cross-section and top layout diagram showing L-foot keycap plungers clearing the cast heatsink">
+          <figcaption><strong>L-Foot Clearance &amp; Top Layout</strong>Side section proves the <code>3.0 mm</code> rigid L-arm clears the <code>Z = 8.0 mm</code> heatsink underside by <code>1.80 mm</code> and stops at <code>0.70 mm</code> max stroke.</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="images/enclosure/enclosure-d2-cad-hero.png" alt="Z-buffered front 3/4 CAD preview of Variation D2 assembled C64C shell">
+          <figcaption><strong>CAD Preview: Front 3/4 Hero</strong>Cream upper shell, espresso tray, 3-key C64 cluster (raised bar on <code>VOL-</code>), LED peg, badge insert, and recessed <code>HDMI-IN</code> / <code>USB-C</code>.</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="images/enclosure/enclosure-d2-cad-rear.png" alt="Z-buffered rear 3/4 CAD preview showing all seven rear I/O ports aligned">
+          <figcaption><strong>CAD Preview: Rear 7-Port Alignment</strong>Drop-in lower U-slots plus upper arches for tall <code>12 V</code> and <code>RJ45 PoE+</code> jacks with closed corner walls.</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src="images/enclosure/enclosure-00-fit-jig.png" alt="Z-buffered preview of the fast Photon Mono M7 fit-check jig with mock PCB installed">
+          <figcaption><strong>Fast M7 Fit-Check Jig (<code>00_fit_check_tray_and_3key_jig.stl</code>)</strong>Skeletal <code>27.9 mL</code> test plate checking all 6 mounting pins, 9 port gates, heatsink tab notch, and front 3-chimney bore fit.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="downloads">
+      <h2>Printable STL Files &amp; CAD Source</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>File</th>
+              <th>Bounds (mm)</th>
+              <th>Resin (mL)</th>
+              <th>Role &amp; Material</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="downloads/c64c-d2/00_fit_check_tray_and_3key_jig.stl" download><code>00_fit_check_tray_and_3key_jig.stl</code></a></td>
+              <td><code>194.5 x 98.5 x 7.3</code></td>
+              <td><code>27.9</code></td>
+              <td><strong>Print first:</strong> fast PCB pin, port U-gate, and 3-chimney bore fit check</td>
+            </tr>
+            <tr>
+              <td><a href="downloads/c64c-d2/01_c64c_d2_bottom_tray.stl" download><code>01_c64c_d2_bottom_tray.stl</code></a></td>
+              <td><code>194.5 x 90.5 x 20.1</code></td>
+              <td><code>69.0</code></td>
+              <td>Espresso-brown / dark grey standard resin lower tray</td>
+            </tr>
+            <tr>
+              <td><a href="downloads/c64c-d2/02_c64c_d2_top_wedge_shell.stl" download><code>02_c64c_d2_top_wedge_shell.stl</code></a></td>
+              <td><code>194.5 x 90.5 x 23.6</code></td>
+              <td><code>50.4</code></td>
+              <td>Cream / bone standard resin screwless C64C upper shell</td>
+            </tr>
+            <tr>
+              <td><a href="downloads/c64c-d2/03_c64c_d2_3key_stems_and_caps.stl" download><code>03_c64c_d2_3key_stems_and_caps.stl</code></a></td>
+              <td><code>37.7 x 40.9 x 18.85</code></td>
+              <td><code>1.65</code></td>
+              <td>Dark espresso resin 3 L-foot stems + 3 sculpted keycaps on wash/cure sprue</td>
+            </tr>
+            <tr>
+              <td><a href="downloads/c64c-d2/04_c64c_d2_led_lightpipe_and_badge.stl" download><code>04_c64c_d2_led_lightpipe_and_badge.stl</code></a></td>
+              <td><code>70.1 x 18.9 x 6.0</code></td>
+              <td><code>0.45</code></td>
+              <td>Clear resin rectangular LED light-pipe + 5-bar front badge plate</td>
+            </tr>
+            <tr>
+              <td><a href="downloads/c64c-d2/build_c64c_enclosure.py" download><code>build_c64c_enclosure.py</code></a></td>
+              <td>Python (<code>manifold3d</code> + <code>trimesh</code>)</td>
+              <td>-</td>
+              <td>Parametric source script to customize clearances or regenerate all 5 STLs</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="printing">
+      <h2>Hardware BOM, Photon Mono M7 Slicing &amp; Assembly</h2>
+      <ul>
+        <li><strong>Fasteners:</strong> 4x <code>M2.5 x 16 mm</code> socket-head cap screws + 4x <code>M2.5</code> hex nuts (<code>5.0 mm</code> across flats).</li>
+        <li><strong>Thermal hardware:</strong> Stock SP8096 cast-aluminum heatsink + original thermal pad and factory screws.</li>
+        <li><strong>Optional extras:</strong> 4x <code>10 mm</code> diameter adhesive silicone bumpons (recessed pads in tray base); tiny drop of CA glue or cured resin for press-fitting the 3 keycaps onto their stems.</li>
+      </ul>
+
+      <div class="story-list" style="margin-top: 16px;">
+        <div class="story-item">
+          <h3><span class="story-num">1</span>Print &amp; verify the fast fit jig first (<code>00</code> + <code>03</code>)</h3>
+          <p>Slice <code>00_fit_check_tray_and_3key_jig.stl</code> and <code>03_c64c_d2_3key_stems_and_caps.stl</code> first. Drop the PCB onto the 6 datum pins to confirm ports, heatsink tab notch, and key stem sliding fit (<code>0.35 mm</code> clearance) match your resin calibration before committing <code>~120 mL</code> to the full shells.</p>
+        </div>
+        <div class="story-item">
+          <h3><span class="story-num">2</span>Tilt shells 20-30 degrees on the Photon Mono M7</h3>
+          <p>Orient <code>01_c64c_d2_bottom_tray.stl</code> and <code>02_c64c_d2_top_wedge_shell.stl</code> at a 20-30 degree angle with interiors facing the build plate so suction cups are avoided and exterior top vents/bevels stay blemish-free. Keep supports <strong>out</strong> of the 3 vertical chimney bores, the 4 inward hex-nut slots, and the parting rim.</p>
+        </div>
+        <div class="story-item">
+          <h3><span class="story-num">3</span>Assemble bottom-up without forcing switches</h3>
+          <p>Slide the 4 <code>M2.5</code> hex nuts into the top shell's inward slots, push the 3 clipped L-foot stems upward through the chimneys (all 3 L-arms pointing toward the rear vents), snap the 3 keycaps onto the square posts, drop the board into the espresso lower tray, lower the top shell over the heatsink edge, and tighten the 4 bottom <code>M2.5 x 16 mm</code> screws gently while verifying crisp clicks on <code>VOL+</code>, <code>VOL-</code>, and <code>PWR</code>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span><a href="tools.html">&larr; Pod Patcher &amp; OpenPod</a></span>
+    <span><a href="safety.html">Next: Safety, Recovery &amp; FAQ &rarr;</a></span>
+  </footer>
+
+  <div class="lightbox" id="lightbox"><img id="lightbox-img" src="" alt=""></div>
+  <script src="lightbox.js"></script>
+</body>
+</html>

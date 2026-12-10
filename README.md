@@ -11,7 +11,7 @@ The central guide and documentation portal for reclaiming retired **Mersive Sols
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache--2.0-blue?style=flat" alt="License Apache-2.0" height="18"></a>
 </p>
 
-**[Live Site](https://notadeviamameatpopsicle.github.io/Solstice-Pod-Hub/)** · **[Start Here](docs/index.html)** · **[Hardware](docs/hardware.html)** · **[Android 15 TV](docs/android.html)** · **[Linux 6.12 & Cluster](docs/linux.html)** · **[Tools & OpenPod](docs/tools.html)** · **[Safety & FAQ](docs/safety.html)**
+**[Live Site](https://notadeviamameatpopsicle.github.io/Solstice-Pod-Hub/)** · **[Start Here](docs/index.html)** · **[Hardware](docs/hardware.html)** · **[Android 15 TV](docs/android.html)** · **[Linux 6.12 & Cluster](docs/linux.html)** · **[Tools & OpenPod](docs/tools.html)** · **[3D Enclosure](docs/enclosure.html)** · **[Safety & FAQ](docs/safety.html)**
 
 ## Ecosystem Repositories
 
@@ -29,4 +29,5 @@ The central guide and documentation portal for reclaiming retired **Mersive Sols
 - `docs/android.html`: Android 15 TV bring-up, tuned performance/stress test numbers, and media codec notes
 - `docs/linux.html`: Debian 12 stable baseline, live `TC358840` HDMI-IN pipeline, 5-Pod cluster showcase, and experimental CPU OPP / Ubuntu 26.04 tracks
 - `docs/tools.html`: Pod Patcher walkthrough and OpenPod Android TV wireless collaboration guide
+- `docs/enclosure.html` & `docs/downloads/c64c-d2/`: Ruler-calibrated PCB & heatsink measurements plus SLA resin Variation D2 (1986 C64C wedge) STL files and parametric CAD generator
 - `docs/safety.html`: Enclosure teardown, `VOL-` (`S3`) fastboot recovery, `persist`/`modem`/`bt_firmware` backup rules, and technical FAQ
